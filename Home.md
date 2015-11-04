@@ -119,7 +119,7 @@ Engine instance has only one own property `state`. For our html content created 
 }
 ```
 
-**Expression** module create live one-way data binding with destination value. While getting or setting `state` property of **Engine**, instance queues change detection. Markers uses that to reflected `state` changes in DOM.
+**Expression** module create live one-way data binding with destination value. While getting or setting `state` property of **Engine** instance, it queues change detection. Markers uses that to reflected `state` changes in DOM.
 
 ```javascript
 myView.state.new = false;
