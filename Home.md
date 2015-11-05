@@ -169,7 +169,7 @@ For the best understanding Linked HTML read full documentation in order:
 
 The latest **Google Chrome**, **Firefox**, **Safari** and **EDGE** pass all tests without polyfills.
 
-Older browsers require some ES2015 and DOM polyfills. Recommended solution is [core-js](https://github.com/zloirock/core-js).
+Older browsers require ES2015 and DOM polyfills. Recommended solution is [core-js](https://github.com/zloirock/core-js).
 
 | Browser / Feature       | IE11 | IE10 | IE9 | Safari 8 | Safari 7 |
 |-------------------------|:----:|------|-----|----------|----------|
