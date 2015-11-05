@@ -1,5 +1,3 @@
-Linked HTML is a library for creating dynamic user interfaces from static html content.
-
 #### Contents
 
 * [Installation](#installation)
@@ -40,7 +38,7 @@ var Expression = LinkedHtml.Expression;
 
 ## Basics
 
-### Create HTML content
+#### Create HTML content
 
 First of all we need some static html content:
 
@@ -58,7 +56,7 @@ First of all we need some static html content:
 </div>
 ```
 
-### Add markers
+#### Add markers
 
 To link data model add **markers** (custom attributes beginning with `--`):
 
@@ -76,16 +74,16 @@ To link data model add **markers** (custom attributes beginning with `--`):
 </div>
 ```
 
-In this example You can find `class`, `prop`, `context` and `text` markers. Library also provide few more of them with other functionality. But in general markers are nothing more then ordinary functions called in compiling process:
+In this example there are `class`, `prop`, `context` and `text` markers. Library  provides few more of them with other functionality. In general, markers are nothing more then ordinary functions called in compiling process:
 
 ```javascript
-// Engine has map that points `text` to `TextMarker` function
+// Engine has map that points `--text` to `TextMarker` function
 TextMarker(engine, node, evaluate);
 // For <h1> Engine will call:
 TextMarker(engine, h1, "name")
 ```
 
-### Use expressions
+#### Use expressions
 
 Markers can do anything. However they are especially created for linking data with html nodes. For make this happen we need **Expression** module that will interpret string content of the attribute. Built-in markers use two types of structures:
 
@@ -96,15 +94,16 @@ Markers can do anything. However they are especially created for linking data wi
 
 For example `class` marker links existence of class names (`[key]`) with property pointed by `[expression]`. Expression create live connection with path to property which is interpreted from string value.
 
-### Initialize engine
+#### Initialize engine
 
-Everything starts with **Engine** module. The simplest way to create new instance is:
+The library starts with **Engine** module. The simplest way to create new instance is:
 
 ```javascript
-const myView = new Engine(document.getElementById('example'));
+const el = document.getElementById('example');
+const myView = new Engine(el);
 ```
 
-Engine instance has only one own property `state`. For our html content created above, after creating `myView`, `state` property will be:
+Engine instance has only one own property - `state`. For html content created above, `state` property of `myView` will log:
 
 ```javascript
 // console.log(myView.state)
@@ -119,7 +118,7 @@ Engine instance has only one own property `state`. For our html content created 
 }
 ```
 
-**Expression** module create live one-way data binding with destination value. While getting or setting `state` property of **Engine** instance, it queues change detection. Markers uses that to reflected `state` changes in DOM.
+**Expression** creates one-way data binding with destination value. Getting or setting `state` property of **Engine** instance queues change detection. Markers uses that feature to reflected `state` changes in DOM.
 
 ```javascript
 myView.state.new = false;
@@ -137,12 +136,46 @@ With next repaint DOM will be updated:
 
 ## What's next
 
-Read full documentation about:
+For the best understanding Linked HTML read full documentation in order:
 
-* [Engine](/smalluban/linked-html/wiki/Engine)
-* [Expression](/smalluban/linked-html/wiki/Expression)
-* [Markers](/smalluban/linked-html/wiki/Markers)
+#### [Expression](/smalluban/linked-html/wiki/Expression)
+
+* [Overview](/smalluban/linked-html/wiki/Expression#overview)
+* [Destination path](/smalluban/linked-html/wiki/Expression#destination-path)
+* [Filters](/smalluban/linked-html/wiki/Expression#filters)
+* [Flags](/smalluban/linked-html/wiki/Expression#flags)
+* [API](/smalluban/linked-html/wiki/Expression#api)
+
+#### [Markers](/smalluban/linked-html/wiki/Markers)
+
+* [Overview](/smalluban/linked-html/wiki/Markers#overview)
+* [ClassList \[class\]](/smalluban/linked-html/wiki/Markers#ClassList-class)
+* [Context \[context\]](/smalluban/linked-html/wiki/Markers#Context-context)
+* [EventListener \[on\]](/smalluban/linked-html/wiki/Markers#EventListener-on)
+* [Foreach \[foreach\]](/smalluban/linked-html/wiki/Markers#Foreach-foreach)
+* [Link \[link\]](/smalluban/linked-html/wiki/Markers#Link-link)
+* [Property \[prop\]](/smalluban/linked-html/wiki/Markers#Property-prop)
+* [Text \[text\]](/smalluban/linked-html/wiki/Markers#Text-text)
+* [API](/smalluban/linked-html/wiki/Markers#api)
+
+#### [Engine](/smalluban/linked-html/wiki/Engine)
+
+* [Overview](/smalluban/linked-html/wiki/Engine#overview)
+* [Initializing](/smalluban/linked-html/wiki/Engine#initializing)
+* [Extending](/smalluban/linked-html/wiki/Engine#extending)
+* [API](/smalluban/linked-html/wiki/Engine#api)
 
 ## Browser support
 
-...
+The latest **Google Chrome**, **Firefox**, **Safari** and **EDGE** pass all tests without polyfills.
+
+For older browsers require some ES2015 and DOM polyfills. Recommended solution is [core-js](https://github.com/zloirock/core-js).
+
+| Browser / Feature       | IE11 | IE10 | IE9 | Safari 8 | Safari 7 |
+|-------------------------|:----:|------|-----|----------|----------|
+| Object.assign (core-js) |  no  |  no  |  no |    no    |    no    |
+| Array.from (core-js)    |  no  |  no  |  no |    no    |    no    |
+| Map, Set (core-js)      |  yes |  no  |  no |    yes   |    no    |
+| MutationObserver        |  yes |  no  |  no |    yes   |    yes   |
+| requestAnimationFrame   |  yes |  yes |  no |    yes   |    yes   |
+| element.classList       |  yes |  yes |  no |    yes   |    yes   |
