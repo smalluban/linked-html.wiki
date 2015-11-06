@@ -46,6 +46,11 @@ var Expression = LinkedHtml.Expression;
 
 ## Basics
 
+Main goal of the library is to **extract data model** from view
+and **make DOM responsive** for data model changes.
+
+Consider this example structure of e-commerce product:
+
 ```html
 <div class="new" --class="new: new">
   <h1 --text="name">Mug white with black roses</h1>
@@ -60,13 +65,11 @@ var Expression = LinkedHtml.Expression;
 </div>
 ```
 
-HTML content above is a example structure of e-commerce product. It has ordinary information like name, thumb image, description, price and new indicator (class). However, there are special attributes beginning with `--` (markers). Even though they are there, it is still valid HTML and will render properly in browser (no [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content)).
-
-Main goal of the library is to safely **extract data model** from view
-and **make DOM responsive** with data model changes.
+You can notice special attributes beginning with `--` (markers). Although they 
+are there, it is still valid HTML and will render properly in browser (with no [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content)).
 
 In this example, there are `class`, `prop`, `context` and `text` markers. They
-basically explain themselves by name, but in short:
+basically explain themselves, but in short:
 
 * `--class` links existence of class list (key: expression; ...)
 * `--prop` links node properties with fallback to attributes
@@ -76,7 +79,8 @@ basically explain themselves by name, but in short:
 * `--text` is equivalent of `--prop="textContent: expression"` (expression)
 
 Library provides few more of them with other functionality - for linking lists,
-working with forms, listen for events etc.. . In general, markers are nothing more then ordinary functions called in compiling process:
+working with forms, listen for events etc.. . In general, markers are nothing 
+more then ordinary functions called in compiling process:
 
 ```javascript
 // Engine has map that points `--text` to `TextMarker` function
@@ -87,7 +91,7 @@ TextMarker(engine, h1, "name")
 
 But markers are especially created for linking data with html nodes. For make this happen, markers uses **Expression** module to create bridge between data and DOM.
 
-Expression represents **destination properties path**. But it is not evaluated JavaScript. It has number of features:
+Expression represents **destination property path**. It has also number of features:
 
 * **Setting default value**: Library can take state from constructor and merge it with state from HTML. Only values that are `undefined` will be set from DOM.
 
