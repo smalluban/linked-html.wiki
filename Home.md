@@ -99,7 +99,7 @@ Expression represents **destination property path**. It has also number of featu
 * **Setting default value**: Library can take state from constructor 
   and merge it with state from HTML. Only values that are `undefined` will be set from DOM.
 
-* **Filters**: `textContent` and other properties produce always `string`.
+* **Filters**: `textContent` and other properties always produce `string`.
   Sometimes other format is needed. For example, when date or time is processed,
   expression can be filtered when setting value from DOM to state or from
   state to DOM:
