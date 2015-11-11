@@ -20,7 +20,8 @@ Linked HTML is a library for creating dynamic user interfaces from static html c
 npm/bower install linked-html
 ```
 
-You can also download package directly from github. Be aware that only tagged releases contain built version of the library (in `dist/` path).
+You can also download package directly from github. Be aware that only 
+tagged releases contain built version of the library (in `dist/` path).
 
 ## Loading
 
@@ -49,7 +50,7 @@ var Expression = LinkedHtml.Expression;
 Main goal of the library is to **extract data model** from view
 and **make DOM responsive** for data model changes.
 
-Consider this example structure of e-commerce product:
+Consider example structure of e-commerce product:
 
 ```html
 <div class="new" --class="new: new">
@@ -65,20 +66,20 @@ Consider this example structure of e-commerce product:
 </div>
 ```
 
-You can notice special attributes beginning with `--` (markers). Although they 
-are there, it is still valid HTML and will render properly in browser (with no [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content)).
+You can notice special attributes (markers) beginning with `--`. Although they 
+are there, it is still valid HTML and it will render properly in a browser (with no [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content)).
 
-In this example, there are `class`, `prop`, `context` and `text` markers. They
+In this example are used `class`, `prop`, `context` and `text` markers. They
 basically explain themselves, but in short:
 
 * `--class` links existence of class list (key: expression; ...)
-* `--prop` links node properties with fallback to attributes
+* `--prop` links node properties values with fallback to attributes
   (key: expression; ...)
 * `--context` links node children with object and use it as
   reference (expression)
 * `--text` is equivalent of `--prop="textContent: expression"` (expression)
 
-Library provides few more of them with other functionality - for linking lists,
+Library provides few more of them with other functionality - for linking arrays,
 working with forms, listen for events etc.. . In general, markers are nothing 
 more then ordinary functions called in compiling process:
 
@@ -89,11 +90,14 @@ TextMarker(engine, node, evaluate);
 TextMarker(engine, h1, "name")
 ```
 
-But markers are especially created for linking data with html nodes. For make this happen, markers uses **Expression** module to create bridge between data and DOM.
+But markers are especially created for linking data with html nodes. 
+For make this happen, markers uses **Expression** module to create 
+bridge between data and DOM.
 
 Expression represents **destination property path**. It has also number of features:
 
-* **Setting default value**: Library can take state from constructor and merge it with state from HTML. Only values that are `undefined` will be set from DOM.
+* **Setting default value**: Library can take state from constructor 
+  and merge it with state from HTML. Only values that are `undefined` will be set from DOM.
 
 * **Filters**: `textContent` and other properties produce always `string`.
   Sometimes other format is needed. For example, when date or time is processed,
@@ -122,14 +126,16 @@ Expression represents **destination property path**. It has also number of featu
   <div --prop="hidden: !title"></div>
   ```
 
-State from DOM is initially pushed to data model. It is done only once during compilation process. This process starts with **Engine** module:
+State from DOM is initially pushed to data model. It is done only once 
+during compilation process. This process starts with **Engine** module:
 
 ```javascript
 const el = document.getElementById('example');
 const myView = new Engine(el);
 ```
 
-Engine instance has only one own property - `state`. For html content created above, `state` property of `myView` will log:
+Engine instance has `state` property. For html content created above, 
+`state` property of `myView` will log:
 
 ```javascript
 // console.log(myView.state)
@@ -144,7 +150,10 @@ Engine instance has only one own property - `state`. For html content created ab
 }
 ```
 
-**Expression** creates one-way data binding with destination value. Getting or setting `state` property of **Engine** instance queues change detection. Markers uses that feature to reflected `state` changes in DOM.
+**Expression** creates one-way data binding with destination value. 
+Getting or setting `state` property of **Engine** instance 
+queues change detection. Markers uses that feature to reflected 
+`state` changes in DOM.
 
 ```javascript
 myView.state.new = false;
