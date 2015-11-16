@@ -111,7 +111,7 @@ Expression represents **destination property path**. It has also number of featu
 
   * `@` prefix set engine instance as destination root
   ```html
-  <button --on="@click"></button>
+  <button --on="click: @doSomething"></button>
   ```
 
   * `&` prefix makes expression read-only (no push from DOM to data model)
