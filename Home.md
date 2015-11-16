@@ -152,7 +152,7 @@ Engine instance has `state` property. For html content created above,
 
 **Expression** creates one-way data binding with destination value. 
 Getting or setting `state` property of **Engine** instance 
-queues change detection. Markers uses that feature to reflected 
+queues change detection. Markers uses that feature to reflect
 `state` changes in DOM.
 
 ```javascript
