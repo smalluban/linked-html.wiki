@@ -121,7 +121,7 @@ Expression represents **destination property path**. It has also number of featu
   </div>
   ```
 
-  * `!` prefix invert expression value
+  * `!` prefix inverts expression value
   ```html
   <div --prop="hidden: !title"></div>
   ```
