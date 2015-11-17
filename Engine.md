@@ -1,1 +1,1 @@
-Full docs about **Engine** module.
+Full docs about **Engine** module (expected in December 2015).
