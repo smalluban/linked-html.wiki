@@ -1,1 +1,1 @@
-Full docs about **Markers**.
+Full docs about **Markers** (expected in December 2015). 
