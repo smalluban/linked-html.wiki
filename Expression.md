@@ -1,1 +1,1 @@
-Full docs about **Expression**.
+Full docs about **Expression** (expected in December 2015). 
