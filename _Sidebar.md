@@ -1,5 +1,11 @@
 #### [Home](/smalluban/linked-html/wiki)
 
+* [Installation](/smalluban/linked-html/wiki#installation)
+* [Loading](/smalluban/linked-html/wiki#loading)
+* [Basics](/smalluban/linked-html/wiki#basics)
+* [What's next](/smalluban/linked-html/wiki#whats-next)
+* [Browser support](/smalluban/linked-html/wiki#browser-support)
+
 #### [Engine](Engine)
 
 * [Initializing](Engine#initializing)
