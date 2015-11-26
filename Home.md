@@ -173,6 +173,17 @@ With next repaint DOM will be updated:
 
 For the best understanding Linked HTML read full documentation:
 
+#### [Engine](Engine)
+
+* [Initializing](Engine#initializing)
+* [Compilation process](Engine#compilation-process)
+* [State property](Engine#state-property)
+* [Custom prefix](Engine#custom-prefix)
+* [Using markers](Engine#using-markers)
+* [Using filters](Engine#using-filters)
+* [Extending](Engine#extending)
+* [API](Engine#api)
+
 #### [Expression](/smalluban/linked-html/wiki/Expression)
 
 * [Overview](/smalluban/linked-html/wiki/Expression#overview)
@@ -192,13 +203,6 @@ For the best understanding Linked HTML read full documentation:
 * [Property \[prop\]](/smalluban/linked-html/wiki/Markers#Property-prop)
 * [Text \[text\]](/smalluban/linked-html/wiki/Markers#Text-text)
 * [API](/smalluban/linked-html/wiki/Markers#api)
-
-#### [Engine](/smalluban/linked-html/wiki/Engine)
-
-* [Overview](/smalluban/linked-html/wiki/Engine#overview)
-* [Initializing](/smalluban/linked-html/wiki/Engine#initializing)
-* [Extending](/smalluban/linked-html/wiki/Engine#extending)
-* [API](/smalluban/linked-html/wiki/Engine#api)
 
 ## Browser support
 
