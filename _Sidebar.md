@@ -1,4 +1,4 @@
-#### [Home](wiki)
+#### [Home](/smalluban/linked-html/wiki)
 
 #### [Engine](Engine)
 
