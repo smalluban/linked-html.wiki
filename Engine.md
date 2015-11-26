@@ -177,10 +177,9 @@ const engine = new MyEngine(node);
 Method adds callback function to queue list for Engine instance which will be called in change detection process.
 
 **Arguments**
+
 1. `engine` *(Object)*: Engine instance used as reference token
 2. `cb` *(Function)*: Callback function
-
-
 
 #### `Engine.config(engine)`
 ------------------------------------------------------------------------
