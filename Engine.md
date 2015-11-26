@@ -47,6 +47,7 @@ const engine = new Engine(node, {
 Data model is initially pushed to `engine.state` by markers that are invoked when new instance of Engine is created. This process is done only once and goes from root to the nested child.
 
 The algorithm is very simple:
+
 1. Take node or node list from constructor
 2. Search for special attributes starting with prefix and call functions mapped with attribute name.
 3. Start the same task with every children of processed node.
