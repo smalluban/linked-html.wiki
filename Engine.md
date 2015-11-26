@@ -170,26 +170,78 @@ const engine = new MyEngine(node);
 
 ## API
 
-#### Static methods
+### Static methods
 
-##### `Engine.watch(engine, cb)`
+#### `Engine.watch(engine, cb)`
+------------------------------------------------------------------------
+Method adds callback function to queue list for Engine instance which will be called in change detection process.
 
-##### `Engine.config(engine)`
+**Arguments**
+1. `engine` *(Object)*: Engine instance used as reference token
+2. `cb` *(Function)*: Callback function
 
-##### `Engine.queue(engine)`
 
-##### `Engine.spawn(engine, nodeList, state)`
 
-#### Constructor
+#### `Engine.config(engine)`
+------------------------------------------------------------------------
+Engine instance configuration is maintained in separate object with no direct access. You have to call this method to get options passed to constructor.
 
-##### `new Engine(node, options)`
+**Arguments**
+1. `engine` *(Object)*: Engine instance
 
-#### Instance properties
+**Returns**
 
-##### `engine.state`
+*(Object)*: Object with all options set in constructor
 
-##### `engine.root`
+#### `Engine.queue(engine)`
+------------------------------------------------------------------------
+Method adds instance to the list of engines which will be processed in next animation frame of the browser. In this process all callbacks registered with `Engine.watch` method will be called.
 
-#### Instance methods
+**Arguments**
+1. `engine` *(Object)*: Engine instance
 
-No methods provided by the library.
+#### `Engine.spawn(engine, nodeList, state)`
+------------------------------------------------------------------------
+Method creates prototypical child of Engine instance. It takes `engine` as a parent, but it will compile list of nodes passed with `nodeList` argument. Last argument allows to push new `state` value to nested engine.
+
+It is a simpler version of `constructor` with information from parent and it starts compiling process with passed nodes.
+
+**Arguments**
+1. `engine` *(Object)*: Parent Engine instance
+2. `nodeList` *(Array)*: List of nodes, it has to be `Array` instance
+3. `state` _(*)_: Nested state value
+
+**Returns**
+
+*(Object)*: spawned Engine instance. Returned instance has additional `engine.parent` property which reference to `engine` passed to the method.
+
+### Constructor
+
+#### `new Engine(node, options)`
+------------------------------------------------------------------------
+**Arguments**
+1. `node` *(Object|Array)*: Root element or list of
+  elements with which compilation process starts. It can be reference to `element`, `documentFragment`, `array` instance or array like `object` (e.g., `node.children`).
+2. `options` *(Object)*: `key:value` object with options:
+  * `state` *(Object)*: Initial state which overwrite state from DOM
+  * `prefix` *(String)*: Engine uses for default `-` prefix to find markers. Prefix option let you set your own, eg., `data`.
+  * `markers` *(Object)*: `key:value` object with custom markers
+  * `filters` *(Object)*: `key:value` object with custom filters
+
+**Returns**
+
+*(Object)*: Engine instance
+
+### Instance properties
+
+#### `engine.state`
+------------------------------------------------------------------------
+It is a container for data model. Read or write access to `state` queues change detection by calling `Engine.queue` method.
+
+#### `engine.root`
+------------------------------------------------------------------------
+This property stores reference to the highest in the prototype hierarchy instance. Spawned engine (created with `Engine.spawn`) has always access to the root Engine, even when it is nested instance of already nested Engine.
+
+### Instance methods
+
+No predefined methods in Engine instance
