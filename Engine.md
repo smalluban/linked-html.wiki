@@ -64,7 +64,7 @@ Dual nature of state gives number of possibilities. You can:
 * Initialize library with data model from JavaScript using `options.state` object. HTML content can be treated as default value for the state from a constructor.
 * Use both techniques and provide some information from the server and other from the client side.
 
-To set empty value use `null` value:
+To set empty value use `null`:
 
 ```javascript
 new Engine(node, { state: { myProperty: null }});
