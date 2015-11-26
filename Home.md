@@ -171,7 +171,11 @@ With next repaint DOM will be updated:
 
 ## What's next
 
-For the best understanding Linked HTML read full documentation:
+**Helpful resources:**
+
+* [Recording of the "Introduction to Linked HTML" presentation from WarsawJS #15](https://youtu.be/Acdhiu7_g34)
+
+**Full documentation:**
 
 #### [Engine](Engine)
 
