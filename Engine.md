@@ -70,9 +70,11 @@ To set empty value use `null`:
 new Engine(node, { state: { myProperty: null }});
 ```
 
+When value not equals `undefined`, it will not be changed and `null` value will be used.
+
 #### Change detection
 
-Engine `state` property is a computed property. Read or write access to it queues change detection. It is a part of Expression observe feature.
+Engine `state` is a computed property which watches read and write access. If `state` is an object or changed its value `Engine.queue` method is called and change detection process starts.
 
 ## Custom prefix
 
