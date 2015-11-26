@@ -99,8 +99,8 @@ Filters architecture is explained in [Filters](Expression#filters) section of [E
 
 Engine module provides two built-in filters:
 
-* `|int`: Parse value as `integer` value
-* `|bool`: Parse value from DOM as `boolean` value
+* `int`: Parse value as `integer` value
+* `bool`: Parse value from DOM as `boolean` value
 
 You can create custom filters and use them with `options.filters`. Filter `key` is used is it is written (there is no translation from or to dash notation).
 
