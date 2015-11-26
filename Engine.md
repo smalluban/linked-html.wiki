@@ -1,8 +1,8 @@
 ## Overview
 
-The main task of the module is to apply markers (special custom attributes) from the html content. In this process, Engine calls functions which connect data model with html nodes.
+The main task of the module is to apply markers (special custom attributes) from the html content. In this process Engine calls functions which connect data model with html nodes.
 
-Engine instance is a container for data model and business logic. Data model is stored in `state` property. Methods and computed properties can be used for business logic.
+Engine instance is also a container for data model and business logic. Data model is stored in `state` property. Engine instance methods and computed properties can be used for creating business logic.
 
 #### Contents
 * [Initializing](#initializing)
@@ -110,7 +110,7 @@ Filters provided by `options.filter` will overwrite built-ins, like it is for ma
 
 #### For business logic
 
-Engine instance can be a container for business logic. This task can be done in different ways, but the simplest is to use ES6 `extends` feature of `class`:
+Engine instance can be a container for business logic. This task can be done in different ways, but the simplest is to use ES6 `extends` feature of a `class`:
 
 ```javascript
 class MyEngine extends Engine {
