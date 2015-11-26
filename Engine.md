@@ -21,7 +21,7 @@ import { Engine } from 'linked-html/linked-html';
 const engine = new Engine(node, options);
 ```
 
-#### Arguments
+#### Constructor arguments
 
 1. `node` *(Object|Array)*: Root element or list of
   elements with which compilation process starts. It can be reference to `element`, `documentFragment`, `array` instance or array like `object` (e.g., `node.children`).
