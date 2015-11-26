@@ -247,4 +247,4 @@ This property stores reference to the instance highest in the prototype hierarch
 
 ### Instance methods
 
-No predefined methods in Engine instance
+No predefined methods in Engine instance.
