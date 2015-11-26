@@ -243,7 +243,7 @@ It is a container for data model. Read or write access to `state` queues change 
 
 #### `engine.root`
 ------------------------------------------------------------------------
-This property stores reference to the highest in the prototype hierarchy instance. Spawned engine (created with `Engine.spawn`) has always access to the root Engine, even when it is nested instance of already nested Engine.
+This property stores reference to the instance highest in the prototype hierarchy. Spawned engine (created with `Engine.spawn`) has always access to the root Engine, even when it is nested instance of already nested Engine.
 
 ### Instance methods
 
