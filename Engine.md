@@ -74,7 +74,7 @@ When value not equals `undefined`, it will not be changed and `null` value will 
 
 #### Change detection
 
-Engine `state` is a computed property which watches read and write access. If `state` is an object or changed its value `Engine.queue` method is called and change detection process starts.
+Engine `state` is a computed property which watches read and write access. If `state` is an object or its value changed, `Engine.queue` method is called and change detection process starts.
 
 ## Custom prefix
 
