@@ -187,6 +187,7 @@ Method adds callback function to queue list for Engine instance which will be ca
 Engine instance configuration is maintained in separate object with no direct access. You have to call this method to get options passed to constructor.
 
 **Arguments**
+
 1. `engine` *(Object)*: Engine instance
 
 **Returns**
@@ -198,6 +199,7 @@ Engine instance configuration is maintained in separate object with no direct ac
 Method adds instance to the list of engines which will be processed in next animation frame of the browser. In this process all callbacks registered with `Engine.watch` method will be called.
 
 **Arguments**
+
 1. `engine` *(Object)*: Engine instance
 
 #### `Engine.spawn(engine, nodeList, state)`
@@ -207,6 +209,7 @@ Method creates prototypical child of Engine instance. It takes `engine` as a par
 It is a simpler version of `constructor` with information from parent and it starts compiling process with passed nodes.
 
 **Arguments**
+
 1. `engine` *(Object)*: Parent Engine instance
 2. `nodeList` *(Array)*: List of nodes, it has to be `Array` instance
 3. `state` _(*)_: Nested state value
@@ -220,6 +223,7 @@ It is a simpler version of `constructor` with information from parent and it sta
 #### `new Engine(node, options)`
 ------------------------------------------------------------------------
 **Arguments**
+
 1. `node` *(Object|Array)*: Root element or list of
   elements with which compilation process starts. It can be reference to `element`, `documentFragment`, `array` instance or array like `object` (e.g., `node.children`).
 2. `options` *(Object)*: `key:value` object with options:
