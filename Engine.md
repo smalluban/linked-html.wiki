@@ -1,6 +1,6 @@
 ## Overview
 
-The main task of the module is to apply markers (special custom attributes) from the html content. In this process Engine calls functions which connect data model with html nodes.
+The main task of the Engine module is to apply markers (special custom attributes) from the html content. In this process the module calls functions which connect data model with html nodes.
 
 Engine instance is also a container for data model and business logic. Data model is stored in `state` property. Engine instance methods and computed properties can be used for creating business logic.
 
