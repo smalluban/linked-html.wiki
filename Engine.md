@@ -92,7 +92,7 @@ If you change `options.prefix` to `"data"`, change `--` to `data-`:
 
 ## Using markers
 
-Marker identifier is a camel-cased string. It is translated to dash notation because html attributes are not case-sensitive.
+Marker identifier is a camel-cased string. It is translated to dash notation because HTML attribute names are case insensitive.
 
 `mySuperIdea` marker will translate to `--my-super-idea` attribute.
 
